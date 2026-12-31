@@ -50,5 +50,6 @@ jobs:
             BSL-1.0, CC0-1.0, CC-BY-4.0, ISC, MIT, MIT-0, MPL-2.0,
             Ruby, Unlicense, Zlib
           # bundler-audit: GPL-3.0-or-later, a tool run here, never shipped. rake: MIT,
-          # to which ClearlyDefined adds a warranty disclaimer it takes for a licence
-          allow-dependencies-licenses: pkg:gem/bundler-audit, pkg:gem/rake
+          # to which ClearlyDefined adds a warranty disclaimer it takes for a licence. rdoc:
+          # "Ruby or GPL-2.0-only" (its LICENSE.rdoc), which the review reads as both
+          allow-dependencies-licenses: pkg:gem/bundler-audit, pkg:gem/rake, pkg:gem/rdoc
