@@ -63,7 +63,8 @@ module Veragem
     # @param id [String]
     # @return [Boolean]
     # @raise [Veragem::Error] git could not run
-    def self.object?(dir, id) = capture(dir, ["cat-file", "-e", id], nil)[1].success?
+    # a git a signal kills has no status, success? nil: no object it read
+    def self.object?(dir, id) = capture(dir, ["cat-file", "-e", id], nil)[1].success? == true
 
     # +paths+ in +dir+ staged, as executables.
     # @param dir [String] the repository's directory

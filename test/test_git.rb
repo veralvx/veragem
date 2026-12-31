@@ -59,6 +59,18 @@ class TestGit < Minitest::Test
     end
   end
 
+  # a git a signal kills has no status: no object it read
+  def test_an_object_git_is_killed_reading_is_none
+    skip "Windows runs no shell script as git" if Gem.win_platform?
+    in_tmpdir do |dir|
+      File.write(File.join(dir, "git"), "#!/bin/sh\nkill -KILL $$\n")
+      File.chmod(0o755, File.join(dir, "git"))
+      path = "#{dir}#{File::PATH_SEPARATOR}#{ENV.fetch("PATH")}"
+
+      assert_same false, with_env("PATH" => path) { Veragem::Git.object?(dir, "0" * 40) }
+    end
+  end
+
   def test_input_is_given
     in_tmpdir do |dir|
       assert_equal "a\n", Veragem::Git.output(dir, "stripspace", input: "a\n\n")
