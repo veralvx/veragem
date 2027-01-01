@@ -35,8 +35,10 @@ configuration, zizmor's security audit.
 - Every public object of `lib/` is documented (yard-lint, at 100% coverage; `.yardopts` keeps the
   public API): what it is for, then its tags -- each `@param`, `@yield`, `@return` and `@raise`, in
   that order (Tags/Order) -- their types the signatures' in YARD's syntax (`Array<String>`,
-  `Hash{Symbol => String}`, `String, nil`). A private one takes a comment only as §2 has it, and no
-  tags: its signature holds its types.
+  `Hash{Symbol => String}`, `String, nil`), but a constructor's `@return`, which names its class in
+  full (`@return [Outer::Inner]`): YARD documents `initialize` as `.new`, and puts the class's bare
+  name, which yard-lint cannot resolve, for `void`. A private one takes a comment only as §2 has it,
+  and no tags: its signature holds its types.
 - `bundle exec rake yard_lint` lints it (`yard-lint lib --stats`); `bundle exec rake yard` writes
   it to `doc/`.
 - `bundle exec yard list --query '@return && @param'` lists the objects a query of the tags

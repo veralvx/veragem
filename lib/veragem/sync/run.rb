@@ -23,7 +23,7 @@ module Veragem
       # @param output [#puts, #print] where the plan is shown
       # @option options [Boolean] :dry_run show the plan, and change nothing
       # @option options [Boolean] :interactive ask which files change
-      # @return [void]
+      # @return [Veragem::Sync::Run]
       def initialize(dir, record, options, input:, output:)
         @dir = dir
         @record = record

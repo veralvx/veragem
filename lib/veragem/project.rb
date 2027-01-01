@@ -91,7 +91,7 @@ module Veragem
     # them.
     # @param name [String] the gem's name, as given
     # @param values [Hash{Symbol => String, Boolean, nil}] the rest, as given
-    # @return [void]
+    # @return [Veragem::Project]
     # @raise [Veragem::Error] a value is refused
     def initialize(name, values)
       @name = Name.check(name)

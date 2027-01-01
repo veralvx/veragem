@@ -39,7 +39,7 @@ module Veragem
     # @param dir [String] where the gem is to be generated
     # @param git [Hash{Symbol => String}] each value's git config key, which a refusal of the default
     #   git gives names
-    # @return [void]
+    # @return [Veragem::Questions]
     def initialize(input, output, dir, git: {})
       @input = input
       @output = output
