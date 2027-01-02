@@ -143,7 +143,7 @@ task :workflows do
   sh "zizmor", "--offline", "--quiet", "--strict-collection", "."
 end
 
-desc "Run the flake's checks. They check the Nix format, the shell, the workflows and the package (git's files)"
+desc "Run the flake's checks. They check the Nix, the shell, the workflows and the package (git's files)"
 task :nix do
   sh "nix", "flake", "check"
 end

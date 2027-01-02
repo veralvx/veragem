@@ -16,8 +16,8 @@ from `steep stats`). Gemfile.lock pins both, so the verdict is the same locally 
 documents `lib/`, and yard-lint holds it (`.yard-lint.yml`).
 
 The shell is held as the code is: shfmt formats it (`.editorconfig` holds its style) and it passes
-ShellCheck. The Nix is nixfmt's. The workflows pass actionlint and, with Dependabot's
-configuration, zizmor's security audit.
+ShellCheck. The Nix is nixfmt's, and passes nixf-diagnose and deadnix. The workflows pass actionlint
+and, with Dependabot's configuration, zizmor's security audit.
 
 ### 1.1. RuboCop
 

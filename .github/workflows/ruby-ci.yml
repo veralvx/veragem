@@ -2,7 +2,7 @@
 # yard-lint), on each Ruby the matrix lists, on Linux, macOS and Windows, the gems installed from
 # Gemfile.lock; then TypeProf's verdict, advisory. Beside them, the mutation test of every line: a
 # change to the tests alone weakens them, and has no changed line to mutate.
-# nix.yml runs the flake's checks: the Nix format, the shell, the workflows, the package.
+# nix.yml runs the flake's checks: the Nix format and lints, the shell, the workflows, the package.
 name: Ruby CI
 
 on:

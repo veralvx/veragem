@@ -2,15 +2,15 @@
 #
 #   nix develop      Ruby 4.0 and every tool the Rakefile runs besides the gems (Bundler's, from
 #                    Gemfile.lock: `bin/setup`): cocogitto, git-cliff, dprint, shellcheck, shfmt,
-#                    actionlint, zizmor, nixfmt, lychee
+#                    actionlint, zizmor, nixfmt, nixf-diagnose, deadnix, lychee
 #   nix build        the gem, built from its gemspec and installed (nixpkgs' buildRubyGem);
 #                    with a command (exe/<name>): `nix run` runs it, and on Linux
 #                    `nix build .#image` builds it as an OCI image (image.yml publishes it)
 #   nix fmt          the Nix, by nixfmt
-#   nix flake check  the Nix format, the shell scripts (shellcheck, shfmt), the workflows
-#                    (actionlint, zizmor), the package and its library loaded -- and the command
-#                    run, and its image built -- and CITATION.cff where there is one (cffconvert);
-#                    offline in the sandbox: git's files alone
+#   nix flake check  the Nix (nixfmt, nixf-diagnose, deadnix), the shell scripts (shellcheck,
+#                    shfmt), the workflows (actionlint, zizmor), the package and its library loaded
+#                    -- and the command run, and its image built -- and CITATION.cff where there is
+#                    one (cffconvert); offline in the sandbox: git's files alone
 #
 # Nothing here names the gem: its name is the gemspec's file; its version, lib/<path>/version.rb's
 # VERSION; its summary, homepage and licences, the gemspec's lines that set them.
@@ -148,6 +148,12 @@
 
           checks = {
             format = check pkgs "format" [ pkgs.nixfmt ] "find . -name '*.nix' -exec nixfmt --check {} +";
+            # nixf-diagnose fails on a warning too (an unused or undefined name, a duplicated
+            # attribute). deadnix -L keeps a lambda's pattern names: callPackage passes them by name
+            lint = check pkgs "lint" [ pkgs.nixf-diagnose pkgs.deadnix ] ''
+              find . -name '*.nix' -exec nixf-diagnose {} +
+              deadnix -L --fail .
+            '';
             # shfmt finds the scripts, by extension or shebang, and checks them per .editorconfig
             shell = check pkgs "shell" [ pkgs.shellcheck pkgs.shfmt ] ''
               shfmt --find . | xargs -d '\n' shellcheck
@@ -212,6 +218,8 @@
               pkgs.actionlint
               pkgs.zizmor
               pkgs.nixfmt
+              pkgs.nixf-diagnose
+              pkgs.deadnix
               pkgs.lychee
             ];
           };
