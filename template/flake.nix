@@ -149,10 +149,10 @@
           checks = {
             format = check pkgs "format" [ pkgs.nixfmt ] "find . -name '*.nix' -exec nixfmt --check {} +";
             # nixf-diagnose fails on a warning too (an unused or undefined name, a duplicated
-            # attribute). deadnix -L keeps a lambda's pattern names: callPackage passes them by name
+            # attribute); deadnix checks a lambda's pattern names too
             lint = check pkgs "lint" [ pkgs.nixf-diagnose pkgs.deadnix ] ''
               find . -name '*.nix' -exec nixf-diagnose {} +
-              deadnix -L --fail .
+              deadnix --fail .
             '';
             # shfmt finds the scripts, by extension or shebang, and checks them per .editorconfig
             shell = check pkgs "shell" [ pkgs.shellcheck pkgs.shfmt ] ''
